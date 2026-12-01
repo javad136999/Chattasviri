@@ -310,10 +310,18 @@ async function enterChat(event) {
   chatScreen.classList.remove('is-hidden');
   setWaitingState();
   try {
+    // دوربین قبل از صف فعال می‌شود تا کاربر وارد صفحه‌ی خالی نشود و پیش‌نمایش خودش را ببیند.
+    await startLocalMedia();
     await openSocket();
     send({ type: 'join', name: displayName });
   } catch {
-    setErrorState('ارتباط با سرور برقرار نشد. صفحه را تازه‌سازی کن.');
+    if (!localStream) showToast('برای چت تصویری، اجازه‌ی دوربین و میکروفون را فعال کن.');
+    try {
+      await openSocket();
+      send({ type: 'join', name: displayName });
+    } catch {
+      setErrorState('ارتباط با سرور برقرار نشد. صفحه را تازه‌سازی کن.');
+    }
   }
 }
 
