@@ -7,7 +7,7 @@
 - **Frontend:** HTML، CSS و JavaScript بدون فریم‌ورک برای بارگذاری سریع و انتقال ساده به GitHub/Vercel.
 - **Backend:** Node.js با ماژول `ws` برای سرو فایل‌های استاتیک و WebSocket signaling.
 - **تماس:** WebRTC با `RTCPeerConnection` و STUN عمومی؛ رسانه مستقیماً بین دو مرورگر مبادله می‌شود و سرور ویدیو را ذخیره یا عبور نمی‌دهد.
-- **Matchmaking:** صف در حافظه‌ی سرور، جفت‌سازی تصادفی، پیام‌های `matched`، `signal`، `next` و `peer-left`.
+- **Matchmaking و پیام‌رسانی:** صف در حافظه‌ی سرور، جفت‌سازی تصادفی، پیام‌های `matched`، `signal`، `chat`، `next` و `peer-left`. متن پیام‌ها فقط بین دو همتای متصل relay می‌شود و تاریخچه با انتخاب نفر بعدی پاک می‌شود.
 - **استقرار:** اجرای مستقیم روی محیط Node/WebSocket؛ فایل `vercel.json` و راهنمای استقرار اضافه می‌شود. برای اجرای واقعی WebSocket در production، هاست باید WebSocket پایدار داشته باشد؛ Vercel برای frontend قابل استفاده است اما backend signaling نیازمند سرویس WebSocket جداگانه است.
 
 ## ساختار پروژه

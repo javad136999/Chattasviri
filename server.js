@@ -166,6 +166,12 @@ websocketServer.on('connection', (ws) => {
       return;
     }
 
+    if (message.type === 'chat' && client.peer) {
+      const text = String(message.text || '').trim().slice(0, 500);
+      if (text) send(client.peer, { type: 'chat', name: client.name, text });
+      return;
+    }
+
     if (message.type === 'next') {
       if (client.peer) {
         client.blockedPeer = client.peer;

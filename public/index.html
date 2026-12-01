@@ -115,6 +115,21 @@
           </aside>
         </div>
 
+        <section class="text-chat-panel" aria-label="چت نوشتاری">
+          <div class="text-chat-heading">
+            <div>
+              <span class="sidebar-kicker">گفت‌وگوی هم‌زمان</span>
+              <h3>پیام متنی</h3>
+            </div>
+            <span class="text-chat-status"><span class="mini-live-dot"></span><span id="text-chat-status">بعد از اتصال فعال می‌شود</span></span>
+          </div>
+          <div class="message-list" id="message-list" aria-live="polite" aria-label="پیام‌های چت"></div>
+          <form class="message-form" id="message-form">
+            <input id="message-input" type="text" maxlength="500" placeholder="پیامت را بنویس..." autocomplete="off" disabled />
+            <button type="submit" aria-label="ارسال پیام">ارسال <span>←</span></button>
+          </form>
+        </section>
+
         <footer class="call-controls" aria-label="کنترل‌های تماس">
           <button class="call-control" id="mic-button" type="button" aria-pressed="true"><span class="control-icon" id="mic-icon">♩</span><span id="mic-label">میکروفون</span></button>
           <button class="call-control" id="camera-button" type="button" aria-pressed="true"><span class="control-icon" id="camera-icon">◉</span><span id="camera-label">دوربین</span></button>

@@ -25,6 +25,10 @@ const micButton = document.getElementById('mic-button');
 const cameraButton = document.getElementById('camera-button');
 const exitButton = document.getElementById('exit-button');
 const hangupButton = document.getElementById('hangup-button');
+const messageForm = document.getElementById('message-form');
+const messageInput = document.getElementById('message-input');
+const messageList = document.getElementById('message-list');
+const textChatStatus = document.getElementById('text-chat-status');
 
 let socket = null;
 let socketPromise = null;
@@ -41,6 +45,37 @@ const icons = {
   cameraOn: '◉',
   cameraOff: '×',
 };
+
+function clearMessages() {
+  messageList.replaceChildren();
+}
+
+function appendMessage(text, sender, mine = false) {
+  const item = document.createElement('div');
+  item.className = `message-bubble ${mine ? 'mine' : 'theirs'}`;
+  const meta = document.createElement('span');
+  meta.className = 'message-meta';
+  meta.textContent = mine ? 'تو' : (sender || 'طرف مقابل');
+  const body = document.createElement('p');
+  body.textContent = text;
+  item.append(meta, body);
+  messageList.appendChild(item);
+  messageList.scrollTop = messageList.scrollHeight;
+}
+
+function appendSystemMessage(text) {
+  const item = document.createElement('div');
+  item.className = 'message-system';
+  item.textContent = text;
+  messageList.appendChild(item);
+  messageList.scrollTop = messageList.scrollHeight;
+}
+
+function setTextChatEnabled(enabled, status) {
+  messageInput.disabled = !enabled;
+  textChatStatus.textContent = status;
+  if (enabled) messageInput.focus();
+}
 
 function showToast(message) {
   toast.textContent = message;
@@ -59,6 +94,8 @@ function setSessionState(nextState, message) {
 }
 
 function setWaitingState(message = 'در حال پیدا کردن یک نفر...') {
+  clearMessages();
+  setTextChatEnabled(false, 'بعد از اتصال فعال می‌شود');
   setSessionState('searching', 'در حال جست‌وجو');
   statusTitle.textContent = message;
   statusDetail.textContent = 'به محض پیدا شدن یک نفر، اتاق برایتان باز می‌شود.';
@@ -72,6 +109,7 @@ function setWaitingState(message = 'در حال پیدا کردن یک نفر...
 }
 
 function setConnectingState(name) {
+  setTextChatEnabled(true, 'اتصال برقرار شد؛ پیام بفرست');
   setSessionState('connecting', 'در حال اتصال');
   statusTitle.textContent = `در حال اتصال به ${name}`;
   statusDetail.textContent = 'دوربین‌ها در حال دست دادن هستند...';
@@ -84,6 +122,7 @@ function setConnectingState(name) {
 }
 
 function setConnectedState(name) {
+  setTextChatEnabled(true, 'آنلاین و آماده‌ی گفتگو');
   setSessionState('connected', 'متصل شدی');
   statusTitle.textContent = `در حال گفت‌وگو با ${name}`;
   statusDetail.textContent = 'هر وقت خواستی می‌توانی نفر بعدی را پیدا کنی.';
@@ -218,6 +257,8 @@ async function handleSignal(data) {
 
 async function handleMatched(message) {
   currentPeerName = message.peerName || 'طرف مقابل';
+  clearMessages();
+  appendSystemMessage(`به ${currentPeerName} وصل شدی؛ می‌توانی پیام بفرستی.`);
   setConnectingState(currentPeerName);
   try {
     await startLocalMedia();
@@ -243,9 +284,13 @@ function handleServerMessage(message) {
     case 'signal':
       handleSignal(message.data);
       break;
+    case 'chat':
+      appendMessage(message.text, message.name, false);
+      break;
     case 'peer-left':
       resetPeer(false);
       setWaitingState('طرف مقابل رفت؛ دوباره می‌گردیم');
+      appendSystemMessage('طرف مقابل رفت؛ در حال پیدا کردن کاربر جدید هستیم.');
       showToast('طرف مقابل از چت خارج شد؛ یک نفر تازه پیدا می‌کنیم.');
       break;
     case 'error':
@@ -331,6 +376,20 @@ function findNext() {
   send({ type: 'next' });
 }
 
+function sendChatMessage(event) {
+  event.preventDefault();
+  const text = messageInput.value.trim();
+  if (!text) return;
+  if (!currentPeerName || !socket || socket.readyState !== WebSocket.OPEN) {
+    showToast('اول باید به یک کاربر آنلاین وصل شوی.');
+    return;
+  }
+  send({ type: 'chat', text });
+  appendMessage(text, displayName, true);
+  messageInput.value = '';
+  messageInput.focus();
+}
+
 function endSession() {
   send({ type: 'leave' });
   if (socket) socket.close();
@@ -346,6 +405,7 @@ function endSession() {
 joinForm.addEventListener('submit', enterChat);
 nameInput.addEventListener('input', updateNameCount);
 nextButton.addEventListener('click', findNext);
+messageForm.addEventListener('submit', sendChatMessage);
 exitButton.addEventListener('click', endSession);
 hangupButton.addEventListener('click', endSession);
 
