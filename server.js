@@ -40,20 +40,18 @@ function enqueue(client) {
 
 function tryMatch() {
   while (waiting.length > 1) {
-    let firstIndex = -1;
-    let secondIndex = -1;
-    for (let i = 0; i < waiting.length - 1 && firstIndex === -1; i += 1) {
+    const candidatePairs = [];
+    for (let i = 0; i < waiting.length - 1; i += 1) {
       for (let j = i + 1; j < waiting.length; j += 1) {
         const firstCandidate = waiting[i];
         const secondCandidate = waiting[j];
         if (firstCandidate.blockedPeer !== secondCandidate && secondCandidate.blockedPeer !== firstCandidate) {
-          firstIndex = i;
-          secondIndex = j;
-          break;
+          candidatePairs.push([i, j]);
         }
       }
     }
-    if (firstIndex === -1) break;
+    if (!candidatePairs.length) break;
+    const [firstIndex, secondIndex] = candidatePairs[Math.floor(Math.random() * candidatePairs.length)];
 
     const second = waiting.splice(secondIndex, 1)[0];
     const first = waiting.splice(firstIndex, 1)[0];
