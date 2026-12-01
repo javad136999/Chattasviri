@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b18" />
+    <meta name="description" content="چت تصویری رندوم؛ بدون ثبت‌نام، فقط یک نام نمایشی لازم است." />
+    <title>رندوم‌چت | یک نفر تازه</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="noise"></div>
+
+    <main class="app-shell">
+      <section id="landing-screen" class="landing-screen" aria-labelledby="landing-title">
+        <header class="brand-header">
+          <a class="brand-mark" href="/" aria-label="رندوم‌چت">
+            <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>رندوم‌چت</span>
+          </a>
+          <span class="live-pill"><span class="live-dot"></span> آنلاین و آماده</span>
+        </header>
+
+        <div class="landing-grid">
+          <div class="landing-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> آشنایی‌های کوتاه، واقعی و تصادفی</div>
+            <h1 id="landing-title">با یک آدم تازه،<br /><em>یک گفت‌وگوی تازه</em> بساز.</h1>
+            <p class="landing-lead">بدون ثبت‌نام و بدون دردسر. فقط یک اسم انتخاب کن و به یک گفت‌وگوی تصویری با آدمی از دنیای آنلاین وصل شو.</p>
+            <div class="trust-row">
+              <span><b class="trust-icon">✦</b> بدون حساب کاربری</span>
+              <span><b class="trust-icon">◉</b> اتصال مستقیم ویدیو</span>
+            </div>
+          </div>
+
+          <div class="entry-card glass-card">
+            <div class="card-orb"></div>
+            <div class="card-heading">
+              <span class="step-badge">۰۱</span>
+              <div>
+                <p class="card-kicker">اول از همه</p>
+                <h2>چه اسمی صدات کنیم؟</h2>
+              </div>
+            </div>
+            <form id="join-form" class="join-form">
+              <label for="display-name">نام نمایشی</label>
+              <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">@</span>
+                <input id="display-name" name="displayName" type="text" maxlength="24" autocomplete="nickname" placeholder="مثلاً سارا" required />
+                <span class="input-count" id="name-count">۰ / ۲۴</span>
+              </div>
+              <p class="field-hint">نام واقعی لازم نیست؛ هر چیزی که دوست داری.</p>
+              <button class="primary-button" type="submit">
+                <span>ورود به چت</span>
+                <span class="button-arrow" aria-hidden="true">←</span>
+              </button>
+            </form>
+            <p class="privacy-note"><span aria-hidden="true">⌁</span> دوربین و میکروفون فقط بعد از ورود و با اجازه‌ی تو فعال می‌شوند.</p>
+          </div>
+        </div>
+
+        <footer class="landing-footer">
+          <span>یک کلیک تا یک آشنایی تازه</span>
+          <span class="footer-mark"><span></span><span></span><span></span></span>
+        </footer>
+      </section>
+
+      <section id="chat-screen" class="chat-screen is-hidden" aria-label="محیط چت تصویری">
+        <header class="chat-header">
+          <a class="brand-mark" href="/" aria-label="بازگشت به صفحه‌ی اصلی">
+            <span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>رندوم‌چت</span>
+          </a>
+          <div class="session-state" id="session-state"><span class="status-dot"></span><span id="session-state-text">در حال آماده‌سازی</span></div>
+          <button class="icon-button" id="exit-button" type="button" aria-label="خروج از چت">×</button>
+        </header>
+
+        <div class="chat-layout">
+          <div class="video-stage" id="video-stage">
+            <div class="remote-video-card video-card" id="remote-card">
+              <video id="remote-video" autoplay playsinline></video>
+              <div class="video-placeholder remote-placeholder" id="remote-placeholder">
+                <div class="placeholder-ring"><span>✦</span></div>
+                <strong id="remote-placeholder-title">در حال پیدا کردن یک نفر...</strong>
+                <span id="remote-placeholder-text">چند لحظه صبر کن، داریم اتصالت را جور می‌کنیم.</span>
+              </div>
+              <div class="video-gradient"></div>
+              <div class="peer-label" id="peer-label"><span class="mini-live-dot"></span><span id="peer-name">در انتظار...</span></div>
+              <span class="video-corner corner-tr"></span><span class="video-corner corner-bl"></span>
+            </div>
+            <div class="local-video-card video-card" id="local-card">
+              <video id="local-video" autoplay muted playsinline></video>
+              <div class="local-empty" id="local-empty"><span>◌</span><small>تصویر تو اینجا دیده می‌شود</small></div>
+              <div class="local-label">تو · <span id="local-name">مهمان</span></div>
+            </div>
+            <div class="connection-chip" id="connection-chip"><span class="connection-icon">⌁</span><span id="connection-chip-text">اتصال امن WebRTC</span></div>
+          </div>
+
+          <aside class="chat-sidebar">
+            <div class="sidebar-intro">
+              <p class="sidebar-kicker">اتاق تصادفی تو</p>
+              <h2 id="sidebar-title">آماده‌ای برای<br /><em>یک گفت‌وگوی تازه؟</em></h2>
+              <p id="sidebar-description">یک نفر آنلاین دیگر همین حالا منتظر یک گفت‌وگوی کوتاه است.</p>
+            </div>
+            <div class="status-box" id="status-box">
+              <span class="status-box-icon">✦</span>
+              <div><strong id="status-title">در حال پیدا کردن نفر بعدی</strong><span id="status-detail">اتصال تو به صف اضافه شد.</span></div>
+            </div>
+            <div class="sidebar-note"><span class="note-icon">i</span><span>اگر این گفت‌وگو حس خوبی نداشت، کاملاً آزاد هستی که «یک نفر دیگر» را بزنی.</span></div>
+          </aside>
+        </div>
+
+        <footer class="call-controls" aria-label="کنترل‌های تماس">
+          <button class="call-control" id="mic-button" type="button" aria-pressed="true"><span class="control-icon" id="mic-icon">♩</span><span id="mic-label">میکروفون</span></button>
+          <button class="call-control" id="camera-button" type="button" aria-pressed="true"><span class="control-icon" id="camera-icon">◉</span><span id="camera-label">دوربین</span></button>
+          <button class="next-button" id="next-button" type="button"><span>یک نفر دیگر</span><span class="next-arrow">←</span></button>
+          <button class="call-control danger" id="hangup-button" type="button"><span class="control-icon">■</span><span>پایان</span></button>
+        </footer>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
